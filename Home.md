@@ -24,13 +24,19 @@ Anyway that you can find to contribute to the project would be appreciated.
 1. How should ```local``` behave around ```async```/```await``` deferral?
 
 ## TODOs:
-* Implement ```await``` on non-ready ```Future```s
-  * ```static OP *pp_await(pTHX)```
-    * suspend the sub by making it return a new (unready) future
-    * When the awaiting future becomes ready, the suspended sub will now resume, carrying on where it left off because now the await expression returns, and the sub continues
+* Expand the implementation of ```await``` on non-ready ```Future```s:
+  * The value and mark stacks - ```[1, 2, await $f_three, 4, 5]```
+  * Pad variables - ```my $x = 123; await $f; return $x```
+  * ```await``` during blocks, loops, other contextual constructs
+  * Consider the save stack - how should ```local``` even work though? See above
 * Forbid the use of the ```await``` keyword outside of an ```async``` sub
   * ```static int await_keyword_plugin(pTHX_ OP **op_ptr)```
+* Clean up the memory leaks
 
 ## 2017-04-27 Update
 1. One [RT](https://rt.cpan.org/Ticket/Display.html?id=121264) was entered to fix dependencies. Will be remedied soon.
 1. A few attempts to implement ```await``` on non-ready ```Future```s were made but a working solution is yet to present itself.
+
+## 2017-05-08 Update
+1. Added ```Future``` as a dependency which will sovle RT#121264
+1. Made initial inroads into a deferred-CV with suspend and resume pairs, to implement awaiting. It works for a single trivial unit-test case but will still fail for any real-world example.
