@@ -25,7 +25,6 @@ Anyway that you can find to contribute to the project would be appreciated.
 
 ## TODOs:
 * Expand the implementation of ```await``` on non-ready ```Future```s:
-  * The value and mark stacks - ```[1, 2, await $f_three, 4, 5]```
   * Pad variables - ```my $x = 123; await $f; return $x```
   * ```await``` during blocks, loops, other contextual constructs
   * Consider the save stack - how should ```local``` even work though? See above
@@ -39,4 +38,4 @@ Anyway that you can find to contribute to the project would be appreciated.
 
 ## 2017-05-08 Update
 1. Added ```Future``` as a dependency which will solve [RT #121264](https://rt.cpan.org/Ticket/Display.html?id=121264)
-1. Made initial inroads into a deferred-CV with suspend and resume pairs, to implement awaiting. It works for a single trivial unit-test case but will still fail for any real-world example.
+1. Made initial inroads into a deferred-CV with suspend and resume pairs, to implement awaiting. It works for a few trivial unit-test cases but will still fail for many real-world examples.
