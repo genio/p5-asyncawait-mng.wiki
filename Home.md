@@ -34,9 +34,9 @@ Anyway that you can find to contribute to the project would be appreciated.
 * Clean up the memory leaks
 
 ## 2017-04-27 Update
-1. One [RT](https://rt.cpan.org/Ticket/Display.html?id=121264) was entered to fix dependencies. Will be remedied soon.
+1. [RT #121264](https://rt.cpan.org/Ticket/Display.html?id=121264) was entered to fix dependencies. Will be remedied soon.
 1. A few attempts to implement ```await``` on non-ready ```Future```s were made but a working solution is yet to present itself.
 
 ## 2017-05-08 Update
-1. Added ```Future``` as a dependency which will sovle RT#121264
+1. Added ```Future``` as a dependency which will solve [RT #121264](https://rt.cpan.org/Ticket/Display.html?id=121264)
 1. Made initial inroads into a deferred-CV with suspend and resume pairs, to implement awaiting. It works for a single trivial unit-test case but will still fail for any real-world example.
