@@ -20,17 +20,17 @@ Anyway that you can find to contribute to the project would be appreciated.
 
 ## Questions that need answering:
 1. How do you communicate context (list/scalar/void) into an ```async``` sub?
-1. Do you make effort to preserve ```@_``` over an ```await``` pause? (consider signatures)
 1. How should ```local``` behave around ```async```/```await``` deferral?
 
 ## TODOs:
 * Expand the implementation of ```await``` on non-ready ```Future```s:
-  * Pad variables - ```my $x = 123; await $f; return $x```
-  * ```await``` during blocks, loops, other contextual constructs
   * Consider the save stack - how should ```local``` even work though? See above
-* Forbid the use of the ```await``` keyword outside of an ```async``` sub
-  * ```static int await_keyword_plugin(pTHX_ OP **op_ptr)```
 * Clean up the memory leaks
+
+## 2017-12-06 Update
+(A long-overdue update so some of this is old news)
+1. A release now works fine on 5.24 and above.
+1. Work ongoing trying to consider 5.22 and earlier - the context stack changes are making that tricky
 
 ## 2017-04-27 Update
 1. [RT #121264](https://rt.cpan.org/Ticket/Display.html?id=121264) was entered to fix dependencies. Will be remedied soon.
